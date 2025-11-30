@@ -1,0 +1,38 @@
+rough draft:
+use sway IPC on worker thread
+done  -> ask for GET_TREE to hydrate state
+done  -> send `IPC_SUBSCRIBE` with ["window"]
+  -> listen for "new", "close", and "move"
+
+we still need to correlate with wlroots
+so we can map identifier <> handle
+
+tempting: use OOP
+
+
+next steps:
+- we need to track the state of the windows we care about
+- when state changes, set up / tear down capture
+- probably a hashmap of window identifier -> some state struct
+
+we need some way to sync them across to godot when ready
+
+bool state for "is_active" in godot (means signals have fired)
+bool state for "is_capturing" in wlroots
+bool state for "is_closed" from sway/wlroots
+
+we start capture when we have:
+  - handle
+  - on main monitor
+  - is_capturing false
+
+we end capture when:
+  - wlroots has closed the handle
+  - moved off monitor
+  - sway close event
+  - is_capturing true
+
+we run a reaper on a timer that removes if ALL:
+  - window is dead
+  - inactive in godot
+  - inactive capture
