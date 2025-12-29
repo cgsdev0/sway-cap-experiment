@@ -1,0 +1,7 @@
+1. acquire an ext_foreign_toplevel_image_capture_source_manager
+2. call ext_foreign_toplevel_image_capture_source_manager_v1_create_source to get an ext_image_capture_source_v1 object
+3. create a session with ext_image_copy_capture_manager_v1_create_session
+4. register listeners for your session with ext_image_copy_capture_session_v1_add_listener
+
+
+start -> done -> (running) -> stopped
